@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirDraw</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Onboarding -->
+  <div id="onboarding">
+    <div class="ob-card">
+      <div class="ob-logo">A</div>
+      <div class="ob-heading">How to Play</div>
+
+      <div class="gesture-grid">
+        <div class="gesture-card">
+          <div class="g-icon">☝️</div>
+          <div class="g-info">
+            <div class="g-label">Draw</div>
+            <div class="g-desc">Point index finger to draw</div>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="g-icon">✋</div>
+          <div class="g-info">
+            <div class="g-label">Erase</div>
+            <div class="g-desc">Sweep open palm to erase</div>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="g-icon">🤏</div>
+          <div class="g-info">
+            <div class="g-label">Move</div>
+            <div class="g-desc">Pinch to grab &amp; reposition</div>
+          </div>
+        </div>
+        <div class="gesture-card">
+          <div class="g-icon">✊</div>
+          <div class="g-info">
+            <div class="g-label">Idle</div>
+            <div class="g-desc">Close fist to rest</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-start" id="startBtn">Let's Go!</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Main App -->
+  <div id="app">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+    <canvas id="skeleton-canvas"></canvas>
+
+    <!-- Camera badge -->
+    <div class="badge-cam">
+      <div class="cam-dot"></div>
+      Camera ON
+    </div>
+
+    <!-- Right Panel -->
+    <div id="panel">
+      <div class="panel-section">
+        <div class="panel-label">Colors</div>
+        <div class="swatch-grid" id="swatchGrid"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-section">
+        <div class="panel-label">Thick</div>
+        <div class="slider-wrap">
+          <div class="v-slider-container">
+            <input type="range" class="v-slider" id="thickSlider" min="2" max="40" value="6" />
+          </div>
+          <div class="slider-val" id="thickVal">6px</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-section">
+        <div class="panel-label">Glow</div>
+        <div class="slider-wrap">
+          <div class="v-slider-container">
+            <input type="range" class="v-slider" id="glowSlider" min="0" max="100" value="60" />
+          </div>
+          <div class="slider-val" id="glowVal">60%</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-section">
+        <div class="actions-row">
+          <button class="action-btn" id="undoBtn" title="Undo">↩</button>
+          <button class="action-btn" id="clearBtn" title="Clear">🗑</button>
+          <div class="brush-preview-btn">
+            <div id="brushCircle"></div>
+          </div>
+          <button class="action-btn" id="saveBtn" title="Save">⬇</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gesture indicator -->
+    <div id="gesture-badge">
+      <span id="gesture-emoji">✊</span>
+      <span id="gesture-name">IDLE</span>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="status-overlay">
+      <div class="status-spinner"></div>
+      <div id="status-text">Loading MediaPipe…</div>
+    </div>
+  </div>
+
+  <!-- MediaPipe CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
